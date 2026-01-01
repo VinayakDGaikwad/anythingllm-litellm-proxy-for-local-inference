@@ -51,6 +51,7 @@ To see all available models, visit: `http://localhost:8000/v1/models`
 
 - `GET /v1/models` - List available models (workspaces)
 - `POST /v1/chat/completions` - OpenAI-compatible chat endpoint
+- `POST /v1/embeddings` - OpenAI-compatible embeddings endpoint
 - `GET /health` - Health check
 
 ## How It Works
@@ -79,8 +80,25 @@ Invoke-RestMethod -Uri "http://localhost:8000/v1/chat/completions" `
   } | ConvertTo-Json)
 ```
 
+## Embeddings
+
+The proxy includes embedding support using the `sentence-transformers` library with the `all-MiniLM-L6-v2` model. This provides 384-dimensional embeddings compatible with the OpenAI embeddings API.
+
+### Testing Embeddings
+
+```powershell
+Invoke-RestMethod -Uri "http://localhost:8000/v1/embeddings" `
+  -Method Post `
+  -Headers @{"Content-Type"="application/json"} `
+  -Body (@{
+    model = "text-embedding-ada-002"
+    input = "Hello world"
+  } | ConvertTo-Json)
+```
+
 ## Current Configuration
 
 - AnythingLLM URL: `http://localhost:3001`
 - Discovered Workspace: `azure`
 - Model for Continue.dev: `anythingllm/azure`
+- Embedding Model: `all-MiniLM-L6-v2` (384 dimensions)

@@ -14,5 +14,11 @@
     "model": "anythingllm/azure",
     "apiBase": "http://localhost:8000/v1",
     "apiKey": "dummy-key"
+  },
+  "embeddingsProvider": {
+    "provider": "openai",
+    "model": "text-embedding-ada-002",
+    "apiBase": "http://localhost:8000/v1",
+    "apiKey": "dummy-key"
   }
 }
