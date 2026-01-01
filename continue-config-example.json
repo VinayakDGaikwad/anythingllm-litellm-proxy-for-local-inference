@@ -1,0 +1,18 @@
+{
+  "models": [
+    {
+      "title": "AnythingLLM Azure",
+      "provider": "openai",
+      "model": "anythingllm/azure",
+      "apiBase": "http://localhost:8000/v1",
+      "apiKey": "dummy-key"
+    }
+  ],
+  "tabAutocompleteModel": {
+    "title": "AnythingLLM Azure",
+    "provider": "openai",
+    "model": "anythingllm/azure",
+    "apiBase": "http://localhost:8000/v1",
+    "apiKey": "dummy-key"
+  }
+}
